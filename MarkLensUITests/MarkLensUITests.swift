@@ -99,6 +99,29 @@ final class MarkLensUITests: XCTestCase {
     }
 
     @MainActor
+    func testExternalRefreshPreservesHTMLRendering() throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("MarkLensHTMLRefreshUITest-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let documentURL = directory.appendingPathComponent("preview.md")
+        try #"<a href="https://example.com/">Before</a>"#.write(to: documentURL, atomically: true, encoding: .utf8)
+
+        let app = XCUIApplication()
+        app.launchArguments = ["-ApplePersistenceIgnoreState", "YES", "-security.rendersRawHTML", "YES"]
+        app.open(documentURL)
+        defer { app.terminate() }
+
+        let preview = app.windows["preview.md"].firstMatch.webViews.firstMatch
+        XCTAssertTrue(preview.links["Before"].waitForExistence(timeout: 10))
+
+        let updated = "# Updated\n\n" + #"<a href="https://example.com/">After</a>"#
+        try updated.write(to: documentURL, atomically: true, encoding: .utf8)
+        XCTAssertTrue(preview.staticTexts["Updated"].waitForExistence(timeout: 8))
+        XCTAssertTrue(preview.links["After"].waitForExistence(timeout: 5), "The updated HTML should render as a link.")
+    }
+
+    @MainActor
     func testSelectedTabRefreshesRepeatedExternalFileChanges() throws {
         let directory = FileManager.default.temporaryDirectory
             .appendingPathComponent("MarkLensTabRefreshUITest-\(UUID().uuidString)", isDirectory: true)

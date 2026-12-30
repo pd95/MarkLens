@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.10.1
+
+- Fixed a brief flash of unrendered HTML when another app edits an open Markdown file. MarkLens now applies your rendering settings from the first preview after a reload.
+
 ## 1.10.0
 
 - Install macOS updates in MarkLens with Sparkle’s native update window, cumulative missed-release notes, Stable and Preview channels, and optional automatic installation. Existing automatic-check preferences are preserved.

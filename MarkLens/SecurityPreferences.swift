@@ -1,7 +1,7 @@
 import Foundation
 import MarkdownPipeline
 
-enum SecurityPreferences {
+nonisolated enum SecurityPreferences {
     static let rendersRawHTMLKey = "security.rendersRawHTML"
     static let loadsRemoteResourcesKey = "security.loadsRemoteResources"
     static let rendersMermaidKey = "security.rendersMermaid"
@@ -95,6 +95,14 @@ nonisolated struct RenderingPreferences: Equatable, Sendable {
         rendersMermaid: true,
         loadsLocalImages: true
     )
+
+    init(defaults: UserDefaults) {
+        self = .secureDefaults
+        rendersRawHTML = defaults.bool(forKey: SecurityPreferences.rendersRawHTMLKey)
+        loadsRemoteResources = defaults.bool(forKey: SecurityPreferences.loadsRemoteResourcesKey)
+        rendersMermaid = defaults.object(forKey: SecurityPreferences.rendersMermaidKey) as? Bool ?? rendersMermaid
+        loadsLocalImages = defaults.object(forKey: SecurityPreferences.loadsLocalImagesKey) as? Bool ?? loadsLocalImages
+    }
 
     var htmlContentAdjustmentReason: HTMLContentAdjustmentReason {
         rendersRawHTML ? .unsafeContentBlocked : .renderingDisabled

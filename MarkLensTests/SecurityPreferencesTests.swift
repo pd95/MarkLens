@@ -17,6 +17,28 @@ final class SecurityPreferencesTests: XCTestCase {
         XCTAssertTrue(defaults.bool(forKey: SecurityPreferences.loadsLocalImagesKey))
     }
 
+    func testFileUsesSavedPreferencesOnFirstRender() throws {
+        let suite = "SecurityPreferencesTests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        SecurityPreferences.registerDefaults(in: defaults)
+        defaults.set(true, forKey: SecurityPreferences.rendersRawHTMLKey)
+        defaults.set(false, forKey: SecurityPreferences.loadsLocalImagesKey)
+
+        let source = """
+        <span>Updated</span>
+
+        ![Local](images/example.png)
+        """
+        let file = FileWrapper(regularFileWithContents: Data(source.utf8))
+        let document = try MarkdownDocument(file: file, defaults: defaults)
+
+        XCTAssertEqual(document.renderRevision, 0)
+        XCTAssertTrue(document.renderedHTML.contains("<span>Updated</span>"))
+        XCTAssertNil(document.htmlContentAdjustmentReason)
+        XCTAssertFalse(document.renderedHTML.contains("images/example.png"))
+    }
+
     func testDocumentCanDisableMermaidAndLocalImages() {
         let document = MarkdownDocument(text: """
         ![Local](images/example.png)

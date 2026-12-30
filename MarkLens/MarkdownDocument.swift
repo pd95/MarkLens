@@ -78,8 +78,12 @@ final class MarkdownDocument: ReferenceFileDocument {
         UTType.appMarkdown
     ]
 
-    required init(configuration: ReadConfiguration) throws {
-        guard let data = configuration.file.regularFileContents else {
+    required convenience init(configuration: ReadConfiguration) throws {
+        try self.init(file: configuration.file, defaults: .standard)
+    }
+
+    init(file: FileWrapper, defaults: UserDefaults) throws {
+        guard let data = file.regularFileContents else {
             throw CocoaError(.fileReadCorruptFile)
         }
         guard let text = DocumentPerformanceInstrumentation.measure("DocumentDecode", operation: {
@@ -88,12 +92,13 @@ final class MarkdownDocument: ReferenceFileDocument {
             throw CocoaError(.fileReadCorruptFile)
         }
         self.text = text
-        self.filename = configuration.file.preferredFilename
-        self.renderingPreferences = .secureDefaults
+        self.filename = file.preferredFilename
+        let preferences = RenderingPreferences(defaults: defaults)
+        self.renderingPreferences = preferences
         let rendering = Self.renderHTML(
             from: text,
-            title: configuration.file.preferredFilename,
-            preferences: .secureDefaults
+            title: file.preferredFilename,
+            preferences: preferences
         )
         self.renderedHTML = rendering.html
         self.renderedResources = rendering.resources

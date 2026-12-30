@@ -2,7 +2,7 @@
 
 ## 1.10.1
 
-- Fixed a brief flash of unrendered HTML when another app edits an open Markdown file. MarkLens now applies your rendering settings from the first preview after a reload.
+- Fixed an issue where external edits to an open Markdown file could make the preview show HTML tags as text until you toggled HTML rendering off and back on. MarkLens now respects your rendering settings as soon as the file reloads.
 
 ## 1.10.0
 

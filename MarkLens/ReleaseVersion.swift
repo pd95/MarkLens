@@ -1,7 +1,7 @@
 #if os(macOS)
 import Foundation
 
-struct ReleaseVersion: Comparable, Equatable {
+nonisolated struct ReleaseVersion: Comparable, Equatable {
     private let components: [Int]
     private let prereleaseIdentifiers: [String]?
 

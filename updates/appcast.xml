@@ -5,6 +5,15 @@
         <link>https://github.com/pd95/MarkLens/releases</link>
         <description>Signed MarkLens updates will appear here after the first release.</description>
         <item>
+            <title>MarkLens 1.10.1</title>
+            <pubDate>Wed, 30 Dec 2026 06:56:44 -0800</pubDate>
+            <sparkle:version>73</sparkle:version>
+            <sparkle:shortVersionString>1.10.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
+            <sparkle:releaseNotesLink>https://pd95.github.io/MarkLens/updates/MarkLens-v1.10.1.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/pd95/MarkLens/releases/download/v1.10.1/MarkLens-v1.10.1.zip" length="9088130" type="application/octet-stream" sparkle:edSignature="+tXI8+j1mTpTzm/aE3xPVcD7LTRAhb2ABm7010ZMyNjR0AH0IyoHWijurJZ6s2uLSb242f7ac8gsw36R32nOCA=="/>
+        </item>
+        <item>
             <title>MarkLens 1.10.0</title>
             <pubDate>Sat, 17 Oct 2026 08:59:36 -0700</pubDate>
             <sparkle:version>70</sparkle:version>
